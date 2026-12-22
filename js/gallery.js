@@ -63,7 +63,11 @@
         button.type='button';button.append(el('span','symbol',types[section].icon),el('span',null,'Preview '+types[section].label),el('span','hint','Choose a file'));
         button.addEventListener('click',()=>{slot=i;form.reset();form.elements.file.accept=types[section].accept;editor.showModal()});inner.append(button);continue;
       }
-      inner.append(el('h2','project-title',p.title));
+      if(section==='audio' && p.credit){
+        const heading=el('div','audio-heading');
+        heading.append(el('h2','project-title',p.title),el('p','audio-credit',p.credit));
+        inner.append(heading);
+      }else inner.append(el('h2','project-title',p.title));
       if(section==='images'){
         const button=el('button','media-button'),img=el('img');button.type='button';img.src=p.src;img.alt=p.title;img.loading='lazy';button.append(img);inner.append(button);
         button.addEventListener('click',()=>{document.getElementById('lightbox-title').textContent=p.title;const image=document.getElementById('lightbox-image');image.src=p.src;image.alt=p.title;const original=document.getElementById('lightbox-original');if(original)original.href=p.src;lightbox.showModal()});

@@ -23,7 +23,7 @@ window.PORTFOLIO = {
     {id:"emerald",poster:"media/models/posters/emerald.png",title:"Emerald",src:"media/models/emerald.glb",original:"media/models/emerald.blend",concept:"A stylized fantasy character with a detailed outfit and accessories.",tools:"Blender, 3D modelling.",work:"Character mesh, hair, hat, clothing and accessories.",author}
   ],
   audio: [
-    {title:"Alice",src:"media/audio/alice.mp3",concept:"An edited audio recording.",tools:"Digital audio editing.",work:"Final processed version of the Alice recording.",author},
+    {title:"Alice",src:"media/audio/alice.mp3",credit:"Excerpt from Alice’s Adventures in Wonderland by Lewis Carroll. Russian translation by Alexandra Rozhdestvenskaya (Александра Рождественская).",concept:"An excerpt from Chapter II of Alice’s Adventures in Wonderland, by Lewis Carroll, in the Russian translation by Alexandra Rozhdestvenskaya.",tools:"Digital audio editing.",work:"Final processed version of the Alice recording.",author},
     {title:"Bell",src:"media/audio/bell.mp3",concept:"A bell sound experiment.",tools:"Digital audio processing.",work:"Edited bell sound, exported as an MP3 track.",author},
     {title:"Enchanted Forest",src:"media/audio/enchanted-forest.mp3",concept:"An atmospheric forest soundscape.",tools:"Digital audio editing and sound design.",work:"Final edited version of the forest soundscape.",author}
   ]

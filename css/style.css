@@ -181,3 +181,4 @@ details strong{font-weight:bold}
 [data-section="audio"] details{grid-column:1/-1;padding:0 3px}
 [data-section="audio"] .project:hover{transform:none}
 @media(max-width:640px){[data-section="audio"] .project-inner{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}}
+[data-section="audio"] .audio-credit{font:400 19px/1.25 Cormorant,Georgia,serif;padding:5px 3px 0;color:#fff;overflow-wrap:anywhere}
