@@ -22,5 +22,9 @@ window.PORTFOLIO = {
     {id:"snowman-bear",poster:"media/models/posters/snowman-bear.png",title:"Snowman and Bear",src:"media/models/snowman-bear.glb",original:"media/models/snowman-bear.blend",concept:"A winter-themed 3D scene.",tools:"Blender, 3D modelling.",work:"Winter character assembled from multiple modelled meshes and materials.",author},
     {id:"emerald",poster:"media/models/posters/emerald.png",title:"Emerald",src:"media/models/emerald.glb",original:"media/models/emerald.blend",concept:"A stylized fantasy character with a detailed outfit and accessories.",tools:"Blender, 3D modelling.",work:"Character mesh, hair, hat, clothing and accessories.",author}
   ],
-  audio: []
+  audio: [
+    {title:"Alice",src:"media/audio/alice.mp3",concept:"An edited audio recording.",tools:"Digital audio editing.",work:"Final processed version of the Alice recording.",author},
+    {title:"Bell",src:"media/audio/bell.mp3",concept:"A bell sound experiment.",tools:"Digital audio processing.",work:"Edited bell sound, exported as an MP3 track.",author},
+    {title:"Enchanted Forest",src:"media/audio/enchanted-forest.mp3",concept:"An atmospheric forest soundscape.",tools:"Digital audio editing and sound design.",work:"Final edited version of the forest soundscape.",author}
+  ]
 };

@@ -172,3 +172,12 @@ details strong{font-weight:bold}
 #lightbox.video-lightbox video:fullscreen{border-radius:0;width:100vw;height:100vh}
 #lightbox.video-lightbox[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr)}
 @media(max-width:600px){.model-large-viewer{height:55vh;min-height:300px}.model-stage-toolbar{justify-content:center}#lightbox{padding:8px}}
+
+/* Audio projects are displayed as one compact track per row. */
+[data-section="audio"] .gallery{display:flex;flex-direction:column;gap:16px;max-width:1150px;margin:12px auto 0}
+[data-section="audio"] .project-inner{display:grid;min-height:0;grid-template-columns:minmax(160px,1fr) minmax(0,2fr);gap:12px 24px;align-items:center;padding:17px 20px}
+[data-section="audio"] .project-title{font-size:clamp(27px,3vw,37px);padding-left:3px}
+[data-section="audio"] audio{width:100%;height:48px;display:block;min-width:0}
+[data-section="audio"] details{grid-column:1/-1;padding:0 3px}
+[data-section="audio"] .project:hover{transform:none}
+@media(max-width:640px){[data-section="audio"] .project-inner{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}}

@@ -74,9 +74,10 @@
         expand.addEventListener('click',()=>openVideo(p,video));inner.append(expand);
 
       }else if(section==='audio'){
-        const audio=el('audio'),art=el('div','audio-art'),wave=el('div','wave');
-        art.setAttribute('aria-hidden','true');art.append(el('span','play-symbol','▶'));[10,15,25,12,30,16,22,12,28,18,31,10,22,18,8].forEach(h=>{const bar=el('i');bar.style.setProperty('--h',h+'px');wave.append(bar)});art.append(wave);inner.append(art);
-        audio.src=p.src;audio.controls=true;audio.preload='metadata';audio.setAttribute('aria-label',p.title);inner.append(audio);
+        const audio=el('audio');
+        audio.src=p.src;audio.controls=true;audio.preload='metadata';audio.setAttribute('aria-label',p.title);
+        audio.addEventListener('play',()=>gallery.querySelectorAll('audio').forEach(other=>{if(other!==audio)other.pause()}));
+        inner.append(audio);
       }else if(section==='models'){
         if(p.id){
           const link=el('a','model-preview');
