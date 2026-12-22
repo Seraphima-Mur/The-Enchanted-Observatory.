@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Graphics | The Enchanted Observatory</title><link rel="stylesheet" href="css/style.css">
+<script defer src="js/sky.js"></script><script defer src="js/projects.js"></script><script defer src="js/model-data.js"></script><script defer src="js/viewer.js"></script><script defer src="js/gallery.js"></script></head>
+<body><canvas id="sky" aria-hidden="true"></canvas><div class="art" aria-hidden="true"></div>
+<header><a class="brand" href="index.html">THE ENCHANTED OBSERVATORY <span>✦</span></a><nav aria-label="Main navigation"><span aria-hidden="true">☾</span><a href="index.html">Home</a><span>/</span><a href="about.html">About me</a><span>/</span><a href="index.html#works">My Works</a></nav></header>
+<main class="gallery-page" data-section="models">
+<div class="breadcrumb"><a href="index.html">Home</a> / 3D Graphics</div>
+<div class="section-header"><h1>3D Graphics</h1><p>3D models and scenes I created.</p></div>
+<section class="gallery" id="gallery" aria-label="3D Graphics projects"></section>
+<p class="editor-note" id="editor-note" hidden>Select a tile to preview a local file. Preview imports are not saved into the project archive.</p>
+<dialog class="dialog" id="lightbox"><button class="close" type="button" aria-label="Close full size image">Close ×</button><h2 id="lightbox-title"></h2><img id="lightbox-image" alt=""></dialog>
+<dialog class="dialog" id="editor"><button class="close" type="button">Close ×</button><h2>Preview a project</h2><form class="editor-form" id="editor-form"><label>File<input name="file" type="file" required></label><label>Title<input name="title" placeholder="Name of the project" required></label><label>Concept or purpose<textarea name="concept" rows="2"></textarea></label><label>Tools and techniques<textarea name="tools" rows="2"></textarea></label><label>Work performed<textarea name="work" rows="2"></textarea></label><label>Author<input name="author" value="Assanova Laura" required></label><button type="submit">Add preview</button></form></dialog>
+</main>
+<footer>© 2026 · Assanova Laura</footer>
+</body></html>

@@ -1,0 +1,38 @@
+# The Enchanted Observatory
+**MMS102 Multimedia Portfolio Website — Assanova Laura**
+
+## Open the website
+Extract the ZIP and keep all of its files and folders together. Double-click `index.html` to open the portfolio, including the 3D models (embedded GLB data enables offline viewing). On Windows, `START_WINDOWS.bat` also opens the home page. To run a local web server when Python is installed, open a terminal in this folder and run:
+```
+python -m http.server 8000
+```
+Open http://localhost:8000. The local server provides an alternative way to run the portfolio.
+
+## Contents
+- `index.html` — home page and collection navigation
+- `about.html` — creator introduction, interests and tools
+- `images.html` — seven original illustrations, mixed-aspect masonry gallery and full-window viewer with a separate original-image tab
+- `videos.html` — five original video uploads with native playback controls
+- `audio.html` — empty audio section; optional local file preview with native controls
+- `models.html` — three interactive 3D models with rotation, zoom, reset, original Blender downloads
+- `js/projects.js` — project titles, concept, tools, work performed and authorship
+- `media/` — self-contained project media files
+
+## Media and attribution
+The seven images, five videos, and three original Blender files were supplied by Assanova Laura. Descriptive English titles, captions and general techniques were inferred from the supplied visuals and filenames; the exact software and external source credits should be confirmed by the portfolio author. Audio contained in original videos is retained. Preview posters are frames extracted from the original video works. The videos were compressed for manageable download and GitHub file size limits without changing their proportions or duration.
+
+The original Blender files were created in Blender 5.x, while the conversion environment had Blender 4.3.2. The browser GLB copies were reconstructed from the original stored mesh vertices, face topology, object transforms, face material assignments, and Principled shader base colours, then exported using Blender 4.3.2. These copies preserve the original geometry and basic material colours, but not advanced shader effects, external textures, animation, camera, lighting or other scene data. The large ground plane of the snowman and bear project is omitted only from the web preview to improve character framing. Original .blend files are provided unchanged. For exact Blender appearance, export originals directly from Blender 5.x as uncompressed glTF Binary (.glb), replacing the corresponding files in `media/models/`. Regenerate `js/model-data.js` with the new GLB bytes for file:// mode.
+
+No audio editing project was provided. The audio section is left empty. It supports previewing a user-selected local audio file; no audio demonstration or fake work is included. Original audio tracks within the supplied video files remain intact.
+
+## Implementation and sources
+- HTML5, CSS and plain JavaScript. All main pages are separate HTML documents.
+- Canvas 2D API draws animated four-point stars using `requestAnimationFrame`. Pointer movement subtly brightens nearby stars.
+- CSS animations: hover and focus feedback for collection cards, project tiles and buttons; reduced-motion settings are respected. No audio plays automatically.
+- Images maintain aspect ratio and open in a full-window native dialog. Media uses built-in browser controls.
+- Custom offline WebGL viewer: uncompressed static GLB 2.0 triangular meshes with scene transformations, material base colours and embedded base-colour textures; camera orbit, zoom and reset. Complex material shaders, animation and compressed geometry are not supported. Software Canvas fallback supports rotation and zoom with simplified materials and a triangle limit.
+- Design: portfolio mockups supplied by Assanova Laura, including the background and fox illustration excerpt. Fonts: Caveat and Cormorant Garamond (SIL Open Font License; licenses in assets/fonts).
+- AI assistance (ChatGPT) was used to implement website code, prepare 3D compatibility exports.
+
+## GitHub submission
+Create a public repository under your own GitHub account, upload these exact files, and make actual meaningful commits as you review and revise the project. Submit the final repository URL, final commit hash, and matching ZIP as required. No GitHub repository is created or historical commits fabricated by this archive.

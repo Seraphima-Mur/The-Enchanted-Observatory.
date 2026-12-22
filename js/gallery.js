@@ -1,0 +1,61 @@
+/* Rendering shared by the four separate media pages. */
+(() => {
+  const section=document.querySelector('[data-section]')?.dataset.section;
+  if(!section)return;
+  const gallery=document.getElementById('gallery');
+  const editor=document.getElementById('editor'), form=document.getElementById('editor-form');
+  const lightbox=document.getElementById('lightbox');
+  const entries=[...(window.PORTFOLIO[section]||[])];
+  const types={images:{accept:'image/*',label:'image',icon:'▧'},videos:{accept:'video/*',label:'video',icon:'▷'},models:{accept:'.glb',label:'3D model (.glb)',icon:'◇'},audio:{accept:'audio/*',label:'audio',icon:'♫'}};
+  let slot=0;
+  function el(tag,cls,content){const node=document.createElement(tag);if(cls)node.className=cls;if(content!=null)node.textContent=content;return node}
+  function addDetails(container,p){
+    const details=el('details'), summary=el('summary',null,'Project details');details.append(summary);
+    for(const [label,key] of [['Concept or purpose','concept'],['Tools and techniques','tools'],['Work performed','work'],['Author','author']]){
+      const line=el('p');line.append(el('strong',null,label+': '),document.createTextNode(p[key]||'Not provided'));details.append(line);
+    }
+    container.append(details);
+  }
+  function draw(){
+    gallery.replaceChildren();
+    const count=Math.max(1,entries.length);
+    document.getElementById('editor-note').hidden=entries.length>0;
+    for(let i=0;i<count;i++){
+      const p=entries[i],card=el('article','project'),inner=el('div','project-inner');
+      card.append(inner);gallery.append(card);
+      if(!p){
+        const button=el('button','project-empty');
+        button.type='button';button.append(el('span','symbol',types[section].icon),el('span',null,'Preview '+types[section].label),el('span','hint','Choose a file'));
+        button.addEventListener('click',()=>{slot=i;form.reset();form.elements.file.accept=types[section].accept;editor.showModal()});inner.append(button);continue;
+      }
+      inner.append(el('h2','project-title',p.title));
+      if(section==='images'){
+        const button=el('button','media-button'),img=el('img');button.type='button';img.src=p.src;img.alt=p.title;img.loading='lazy';button.append(img);inner.append(button);
+        button.addEventListener('click',()=>{document.getElementById('lightbox-title').textContent=p.title;const image=document.getElementById('lightbox-image');image.src=p.src;image.alt=p.title;const original=document.getElementById('lightbox-original');if(original)original.href=p.src;lightbox.showModal()});
+      }else if(section==='videos'){
+        const video=el('video');video.src=p.src;if(p.poster)video.poster=p.poster;video.controls=true;video.preload='metadata';video.playsInline=true;video.setAttribute('aria-label',p.title);video.addEventListener('play',()=>{gallery.querySelectorAll('video').forEach(other=>{if(other!==video)other.pause()})});inner.append(video);
+      }else if(section==='audio'){
+        const audio=el('audio'),art=el('div','audio-art'),wave=el('div','wave');
+        art.setAttribute('aria-hidden','true');art.append(el('span','play-symbol','▶'));[10,15,25,12,30,16,22,12,28,18,31,10,22,18,8].forEach(h=>{const bar=el('i');bar.style.setProperty('--h',h+'px');wave.append(bar)});art.append(wave);inner.append(art);
+        audio.src=p.src;audio.controls=true;audio.preload='metadata';audio.setAttribute('aria-label',p.title);inner.append(audio);
+      }else if(section==='models'){
+        const viewer=el('div','viewer'),controls=el('div','viewer-controls');inner.append(viewer,controls);
+        if(p.src && window.GLBViewer)window.GLBViewer(viewer,controls,location.protocol==='file:'?(window.MODEL_DATA?.[p.src]||p.src):p.src);
+        else viewer.append(el('p','viewer-status','Original Blender model included. Web preview requires a GLB export.'));
+        if(p.original){const link=el('a','subtle-button','Download Blender project (.blend)');link.href=p.original;link.download='';inner.append(link);}
+      }
+      if(p.note)inner.append(el('p','file-note',p.note));
+      if(p.preview)inner.append(el('p','file-note','Local preview – add the original file to the final archive.'));
+      addDetails(inner,p);
+    }
+  }
+  document.querySelectorAll('dialog .close').forEach(button=>button.addEventListener('click',()=>button.closest('dialog').close()));
+  [editor,lightbox].forEach(dialog=>dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()}));
+  form.addEventListener('submit',e=>{
+    e.preventDefault();const data=new FormData(form),file=data.get('file');
+    if(!file?.size)return;
+    entries[slot]={src:URL.createObjectURL(file),title:data.get('title'),concept:data.get('concept'),tools:data.get('tools'),work:data.get('work'),author:data.get('author'),preview:true};
+    editor.close();draw();
+  });
+  draw();
+})();
