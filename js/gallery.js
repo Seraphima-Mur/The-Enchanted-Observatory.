@@ -8,6 +8,41 @@
   const entries=[...(window.PORTFOLIO[section]||[])];
   const types={images:{accept:'image/*',label:'image',icon:'▧'},videos:{accept:'video/*',label:'video',icon:'▷'},models:{accept:'.glb',label:'3D model (.glb)',icon:'◇'},audio:{accept:'audio/*',label:'audio',icon:'♫'}};
   let slot=0;
+  let activeVideo=null, videoSession=0;
+  const largeVideo=document.getElementById('lightbox-video');
+  function openVideo(p,source){
+    const playing=!source.paused, time=source.currentTime, session=++videoSession;
+    gallery.querySelectorAll('video').forEach(v=>v.pause());
+    activeVideo=source;
+    document.getElementById('lightbox-title').textContent=p.title;
+    largeVideo.poster=p.poster||'';
+    largeVideo.src=p.src;
+    largeVideo.muted=source.muted;
+    largeVideo.volume=source.volume;
+    largeVideo.addEventListener('loadedmetadata',()=>{
+      if(session!==videoSession)return;
+      if(Number.isFinite(time))largeVideo.currentTime=Math.min(time,largeVideo.duration||time);
+      if(playing)largeVideo.play().catch(()=>{});
+    },{once:true});
+    lightbox.showModal();
+  }
+  if(largeVideo){
+    lightbox.addEventListener('close',()=>{
+      ++videoSession;
+      largeVideo.pause();
+      if(activeVideo && Number.isFinite(largeVideo.currentTime)){
+        try{activeVideo.currentTime=largeVideo.currentTime;activeVideo.muted=largeVideo.muted;activeVideo.volume=largeVideo.volume;}catch{}
+      }
+      largeVideo.removeAttribute('src');largeVideo.load();activeVideo=null;
+    });
+    document.getElementById('video-fullscreen').addEventListener('click',async()=>{
+      try{
+        if(document.fullscreenElement)await document.exitFullscreen();
+        else if(largeVideo.requestFullscreen)await largeVideo.requestFullscreen();
+        else if(largeVideo.webkitEnterFullscreen)largeVideo.webkitEnterFullscreen();
+      }catch{/* Already displayed in a full-window modal. */}
+    });
+  }
   function el(tag,cls,content){const node=document.createElement(tag);if(cls)node.className=cls;if(content!=null)node.textContent=content;return node}
   function addDetails(container,p){
     const details=el('details'), summary=el('summary',null,'Project details');details.append(summary);
@@ -34,14 +69,25 @@
         button.addEventListener('click',()=>{document.getElementById('lightbox-title').textContent=p.title;const image=document.getElementById('lightbox-image');image.src=p.src;image.alt=p.title;const original=document.getElementById('lightbox-original');if(original)original.href=p.src;lightbox.showModal()});
       }else if(section==='videos'){
         const video=el('video');video.src=p.src;if(p.poster)video.poster=p.poster;video.controls=true;video.preload='metadata';video.playsInline=true;video.setAttribute('aria-label',p.title);video.addEventListener('play',()=>{gallery.querySelectorAll('video').forEach(other=>{if(other!==video)other.pause()})});inner.append(video);
+        const expand=el('button','subtle-button','⛶ Open large video');
+        expand.type='button';expand.setAttribute('aria-label','Open '+p.title+' in large view');
+        expand.addEventListener('click',()=>openVideo(p,video));inner.append(expand);
+
       }else if(section==='audio'){
         const audio=el('audio'),art=el('div','audio-art'),wave=el('div','wave');
         art.setAttribute('aria-hidden','true');art.append(el('span','play-symbol','▶'));[10,15,25,12,30,16,22,12,28,18,31,10,22,18,8].forEach(h=>{const bar=el('i');bar.style.setProperty('--h',h+'px');wave.append(bar)});art.append(wave);inner.append(art);
         audio.src=p.src;audio.controls=true;audio.preload='metadata';audio.setAttribute('aria-label',p.title);inner.append(audio);
       }else if(section==='models'){
-        const viewer=el('div','viewer'),controls=el('div','viewer-controls');inner.append(viewer,controls);
-        if(p.src && window.GLBViewer)window.GLBViewer(viewer,controls,location.protocol==='file:'?(window.MODEL_DATA?.[p.src]||p.src):p.src);
-        else viewer.append(el('p','viewer-status','Original Blender model included. Web preview requires a GLB export.'));
+        if(p.id){
+          const link=el('a','model-preview');
+          link.href='model.html?id='+encodeURIComponent(p.id);
+          link.setAttribute('aria-label','Open interactive 3D viewer for '+p.title);
+          const img=el('img');img.src=p.poster;img.alt=p.title+' – 3D model preview';img.loading='lazy';
+          link.append(img,el('span','model-preview-caption','Open 3D viewer'));
+          inner.append(link);
+        }else{
+          inner.append(el('p','file-note','Select one of the included 3D models to launch the viewer.'));
+        }
         if(p.original){const link=el('a','subtle-button','Download Blender project (.blend)');link.href=p.original;link.download='';inner.append(link);}
       }
       if(p.note)inner.append(el('p','file-note',p.note));

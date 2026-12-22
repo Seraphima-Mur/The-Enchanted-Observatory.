@@ -18,9 +18,9 @@ window.PORTFOLIO = {
     {title:"The World Is Beautiful",src:"media/videos/beautiful-world.mp4",poster:"media/videos/posters/beautiful-world.jpg",concept:"A vertical video celebrating the beauty of natural surroundings.",tools:"Video editing, title overlays and photographic composition.",work:"Selection and arrangement of scenery footage, text and sound.",author}
   ],
   models: [
-    {title:"Little Fox",src:"media/models/fox.glb",original:"media/models/fox.blend",concept:"A stylized fox character.",tools:"Blender, 3D modelling.",work:"Fox mesh with three original material colours.",author},
-    {title:"Snowman and Bear",src:"media/models/snowman-bear.glb",original:"media/models/snowman-bear.blend",concept:"A winter-themed 3D scene.",tools:"Blender, 3D modelling.",work:"Winter character assembled from multiple modelled meshes and materials.",author},
-    {title:"Emerald",src:"media/models/emerald.glb",original:"media/models/emerald.blend",concept:"A stylized fantasy character with a detailed outfit and accessories.",tools:"Blender, 3D modelling.",work:"Character mesh, hair, hat, clothing and accessories.",author}
+    {id:"fox",poster:"media/models/posters/fox.png",title:"Little Fox",src:"media/models/fox.glb",original:"media/models/fox.blend",concept:"A stylized fox character.",tools:"Blender, 3D modelling.",work:"Fox mesh with three original material colours.",author},
+    {id:"snowman-bear",poster:"media/models/posters/snowman-bear.png",title:"Snowman and Bear",src:"media/models/snowman-bear.glb",original:"media/models/snowman-bear.blend",concept:"A winter-themed 3D scene.",tools:"Blender, 3D modelling.",work:"Winter character assembled from multiple modelled meshes and materials.",author},
+    {id:"emerald",poster:"media/models/posters/emerald.png",title:"Emerald",src:"media/models/emerald.glb",original:"media/models/emerald.blend",concept:"A stylized fantasy character with a detailed outfit and accessories.",tools:"Blender, 3D modelling.",work:"Character mesh, hair, hat, clothing and accessories.",author}
   ],
   audio: []
 };

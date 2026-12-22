@@ -154,3 +154,21 @@ details strong{font-weight:bold}
 .about-portrait{isolation:isolate;position:relative}
 .fox-illustration{position:absolute;inset:9px;width:auto;height:auto;min-height:0;max-height:none;align-self:stretch;flex:none}
 .about-portrait::before{z-index:1}
+
+/* Dedicated, spacious project viewer and full-window video playback. */
+.model-preview{display:block;position:relative;overflow:hidden;border-radius:8px;background:radial-gradient(ellipse at center,#386471,#102f38);border:1px solid #d7cd9877;color:var(--gold);text-decoration:none}
+.model-preview img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
+.model-preview-caption{display:block;text-align:center;padding:8px 5px;background:#103b47;border-top:1px solid #d7cd9877;font-size:23px}
+.model-preview:hover,.model-preview:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.model-header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.model-stage{padding:8px;border:2px solid var(--gold);background:var(--panel);border-radius:15px}
+.model-large-viewer{height:clamp(320px,65vh,840px);aspect-ratio:auto}
+.model-large-viewer model-viewer{display:block;width:100%;height:100%;--poster-color:transparent;touch-action:none;cursor:grab}
+.model-stage-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px}
+.model-stage-toolbar p{font:20px/1.2 Cormorant,Georgia,serif}
+.model-description{margin-top:14px;background:var(--panel);border:1px solid var(--gold);border-radius:10px;padding:10px 16px}
+.model-description .subtle-button{width:fit-content;margin-top:10px}
+#lightbox.video-lightbox video{width:100%;height:100%;max-width:100%;max-height:100%;min-height:0;object-fit:contain;background:#061b22}
+#lightbox.video-lightbox video:fullscreen{border-radius:0;width:100vw;height:100vh}
+#lightbox.video-lightbox[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+@media(max-width:600px){.model-large-viewer{height:55vh;min-height:300px}.model-stage-toolbar{justify-content:center}#lightbox{padding:8px}}

@@ -71,7 +71,7 @@
         const pts=[];for(let i=0;i<positions.length;i+=3){const pt=transform(matrix,[positions[i],positions[i+1],positions[i+2]]);pts.push(pt);for(let k=0;k<3;k++){min[k]=Math.min(min[k],pt[k]);max[k]=Math.max(max[k],pt[k]);}}
         const count=ids?ids.length:pts.length;
         // Limit software work on very dense meshes. WebGL uses the entire mesh.
-        const step=3*Math.max(1,Math.ceil(count/3/30000));
+        const step=3;
         for(let i=0;i+2<count;i+=step){const a=pts[ids?ids[i]:i],b=pts[ids?ids[i+1]:i+1],c=pts[ids?ids[i+2]:i+2];triangles.push({a,b,c,color,n:norm(cross(vsub(b,a),vsub(c,a)))})}
       }
       for(const child of n.children||[])visit(child,matrix);
@@ -81,12 +81,36 @@
     const center=min.map((v,i)=>(v+max[i])/2),radius=Math.max(.001,Math.hypot(...vsub(max,min))/2);
     let theta=.45,phi=.22,distance=2.65,pointer=null,frame=0;
     function render(){
-      if(!canvas.isConnected)return;const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));
+      if(!canvas.isConnected)return;const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1,960/Math.max(1,r.width),640/Math.max(1,r.height)),w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));
       if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
       ctx.clearRect(0,0,w,h);const eye=[center[0]+radius*distance*Math.cos(phi)*Math.sin(theta),center[1]+radius*distance*Math.sin(phi),center[2]+radius*distance*Math.cos(phi)*Math.cos(theta)],z=norm(vsub(eye,center)),x=norm(cross([0,1,0],z)),y=cross(z,x),scale=h*.5/Math.tan(Math.PI/8);
       const project=pt=>{const q=vsub(pt,eye),depth=-dot(q,z);return [w/2+dot(q,x)*scale/depth,h/2-dot(q,y)*scale/depth,depth]};
-      const visible=triangles.map(t=>{const a=project(t.a),b=project(t.b),c=project(t.c);const shade=.55+.45*Math.abs(dot(t.n,norm([-.3,.8,.9])));return {a,b,c,depth:(a[2]+b[2]+c[2])/3,color:t.color.slice(0,3).map(v=>Math.round(v*shade*255))}}).filter(t=>t.a[2]>0&&t.b[2]>0&&t.c[2]>0).sort((a,b)=>b.depth-a.depth);
-      for(const t of visible){ctx.fillStyle='rgb('+t.color.join(',')+')';ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(t.a[0],t.a[1]);ctx.lineTo(t.b[0],t.b[1]);ctx.lineTo(t.c[0],t.c[1]);ctx.closePath();ctx.fill();ctx.stroke()}
+      // Per-pixel depth testing prevents hidden surfaces from painting over clothes,
+      // hair, or overlapping geometry on devices without WebGL.
+      const frame=ctx.createImageData(w,h), pixels=frame.data, depths=new Float32Array(w*h);
+      depths.fill(-Infinity);
+      const light=norm([-.3,.8,.9]);
+      const edge=(a,b,x,y)=>(b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]);
+      for(const t of triangles){
+        const a=project(t.a),b=project(t.b),c=project(t.c);
+        if(Math.min(a[2],b[2],c[2])<=.0001)continue;
+        const area=edge(a,b,c[0],c[1]);if(Math.abs(area)<.00001)continue;
+        const loX=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0]))),
+              hiX=Math.min(w-1,Math.ceil(Math.max(a[0],b[0],c[0]))),
+              loY=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1]))),
+              hiY=Math.min(h-1,Math.ceil(Math.max(a[1],b[1],c[1])));
+        const shading=.56+.44*Math.max(0,dot(t.n,light)), rgb=t.color.slice(0,3).map(v=>Math.round(Math.pow(Math.max(0,Math.min(1,v*shading)),1/2.2)*255));
+        const invA=1/a[2],invB=1/b[2],invC=1/c[2];
+        for(let y=loY;y<=hiY;y++)for(let x=loX;x<=hiX;x++){
+          const u=edge(b,c,x+.5,y+.5)/area,v=edge(c,a,x+.5,y+.5)/area,q=1-u-v;
+          if(u<-.00001||v<-.00001||q<-.00001)continue;
+          const depth=u*invA+v*invB+q*invC, i=y*w+x;
+          if(depth<=depths[i])continue;
+          depths[i]=depth;
+          const k=i*4;pixels[k]=rgb[0];pixels[k+1]=rgb[1];pixels[k+2]=rgb[2];pixels[k+3]=255;
+        }
+      }
+      ctx.putImageData(frame,0,0);
     }
     function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(render)}
     function orbit(dx,dy){theta+=dx;phi=Math.max(-1.48,Math.min(1.48,phi+dy));schedule()}
